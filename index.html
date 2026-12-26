@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ithiel — AI helper, thumbnails and resume refresh (Perth)</title>
+<meta name="description" content="Ithiel, Perth student. Simple AI helpers for local businesses, YouTube thumbnails for creators, and resume/cover letter refreshes for students.">
+<style>
+  :root { --bg:#0a0f1f; --panel:#111a33; --line:#22305a; --txt:#eef2ff; --muted:#9aa8c7; --accent:#5eead4; --accent2:#fbbf24; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:radial-gradient(1000px 600px at 15% -10%, #1d2b5c, transparent), var(--bg); color:var(--txt); line-height:1.55; }
+  a { color:var(--accent); }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 22px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:.9rem; }
+  nav .brand { font-weight:800; letter-spacing:.3px; }
+  nav .links { display:flex; gap:18px; }
+  nav .links a { color:var(--muted); text-decoration:none; }
+  nav .links a:hover { color:var(--accent); }
+  @media (max-width:640px) { nav .links { display:none; } }
+  .hero { padding:54px 0 40px; }
+  .tag { display:inline-block; font-size:.75rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
+  h1 { font-size:clamp(2rem, 5vw, 3.4rem); line-height:1.05; margin:18px 0 16px; letter-spacing:-.5px; }
+  h1 span { color:var(--accent); }
+  .lead { color:var(--muted); font-size:1.08rem; max-width:60ch; }
+  .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:12px; text-decoration:none; font-weight:700; }
+  .btn.primary { background:var(--accent); color:#07221d; }
+  .btn.ghost { border:1px solid var(--line); color:var(--txt); }
+  .facts { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .fact { border:1px solid var(--line); background:rgba(17,26,51,.6); border-radius:12px; padding:8px 13px; font-size:.85rem; color:var(--muted); }
+  section { padding:44px 0; border-top:1px solid var(--line); }
+  .kicker { color:var(--accent); font-size:.8rem; letter-spacing:1.2px; text-transform:uppercase; font-weight:700; }
+  h2 { font-size:clamp(1.5rem, 3vw, 2.1rem); margin:8px 0 10px; line-height:1.15; }
+  .sub { color:var(--muted); max-width:62ch; margin:0 0 24px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  @media (max-width:820px) { .grid3 { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 6px; font-size:1.2rem; }
+  .card .from { color:var(--accent2); font-weight:700; font-size:.95rem; margin-bottom:12px; }
+  .card ul { margin:0 0 18px; padding-left:18px; color:var(--muted); font-size:.93rem; }
+  .card li { margin-bottom:6px; }
+  .card .go { margin-top:auto; }
+  .thumbs { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin:0 0 20px; }
+  @media (max-width:640px) { .thumbs { grid-template-columns:1fr; } }
+  .thumbs img { width:100%; height:auto; border-radius:12px; border:1px solid var(--line); display:block; }
+  .cap { color:var(--muted); font-size:.82rem; margin-top:6px; }
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; counter-reset:s; }
+  @media (max-width:820px) { .steps { grid-template-columns:1fr; } }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .step b { display:inline-flex; width:28px; height:28px; align-items:center; justify-content:center; border-radius:50%; background:var(--accent); color:#07221d; margin-bottom:10px; }
+  .step p { color:var(--muted); font-size:.93rem; margin:6px 0 0; }
+  .contact { background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:28px; display:grid; grid-template-columns:1.2fr 1fr; gap:24px; }
+  @media (max-width:760px) { .contact { grid-template-columns:1fr; } }
+  .contact h2 { margin-top:0; }
+  .kv { font-size:.95rem; margin:0 0 10px; }
+  .kv strong { display:block; color:var(--muted); font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:2px; }
+  footer { color:var(--muted); font-size:.85rem; padding:26px 0 40px; border-top:1px solid var(--line); }
+  .note { font-size:.85rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand">Ithiel · Perth</div>
+    <div class="links">
+      <a href="#thumbnails">Thumbnails</a>
+      <a href="#helper">AI helper</a>
+      <a href="#resume">Resumes</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="tag">Available this week · Perth, WA</span>
+    <h1>Small AI tools and designs that <span>save you time</span>.</h1>
+    <p class="lead">I'm Ithiel, a 16-year-old builder in Perth. I make YouTube thumbnails for creators, simple AI helpers for local shops and tradies, and clean resume refreshes for students. You get the work first, you pay when you're happy.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:ithig124@gmail.com?subject=Enquiry%20from%20your%20page">Message me</a>
+      <a class="btn ghost" href="bot-demo.html">Try the live AI helper demo</a>
+    </div>
+    <div class="facts">
+      <span class="fact">I build software daily (watch OS, launcher, dashboards)</span>
+      <span class="fact">I run 2 edit channels (1,550+ subs)</span>
+      <span class="fact">PayID: strawhatithi@revolut.me</span>
+    </div>
+  </header>
+
+  <section id="thumbnails">
+    <div class="kicker">For creators</div>
+    <h2>YouTube thumbnails that fit your style</h2>
+    <p class="sub">You send the title and 1–2 pics (or tell me the moment from the edit). I send 2 options at 1280×720 by the next day. One change round included. These 3 are my sample style in the anime / edit niche:</p>
+    <div class="thumbs">
+      <div><img src="thumbs/thumb-1.jpg" alt="Sample thumbnail: anime-style fighter with sword and bright arrow"><div class="cap">Sample 1 — action / sword fight</div></div>
+      <div><img src="thumbs/thumb-2.jpg" alt="Sample thumbnail: anime-style boy on a rooftop at sunset with a big moon"><div class="cap">Sample 2 — emotional edit / AMV</div></div>
+      <div><img src="thumbs/thumb-3.jpg" alt="Sample thumbnail: cyberpunk samurai with glowing visor and sparks"><div class="cap">Sample 3 — montage / edit</div></div>
+    </div>
+    <div class="card">
+      <h3>Thumbnail service</h3>
+      <div class="from">From $20 per thumbnail · $60 for 4 in a month</div>
+      <ul>
+        <li>2 concepts per video so you can pick the stronger one</li>
+        <li>1280×720 JPG or PNG, ready for YouTube</li>
+        <li>Matches your channel colours and fonts</li>
+        <li>First one for a new channel is free</li>
+      </ul>
+      <div class="go"><a class="btn primary" href="mailto:ithig124@gmail.com?subject=Thumbnail%20enquiry&body=Channel%20link%3A%0ANext%20video%20title%3A%0AStyle%20I%20like%3A">Ask for a free sample</a></div>
+    </div>
+  </section>
+
+  <section id="helper">
+    <div class="kicker">For local businesses</div>
+    <h2>A small AI helper that answers your customers</h2>
+    <p class="sub">A helper for one job: answering the same 5 questions, taking job details while you're busy, or following up for reviews. It uses your real menu, prices and suburbs — and it hands everything else to you. <a href="bot-demo.html">Try the working demo</a> (cafe and plumber modes).</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Missed-enquiry reply</h3>
+        <div class="from">From $150 one-off setup</div>
+        <ul>
+          <li>Drafts a short reply to every enquiry in seconds</li>
+          <li>Uses your services, prices and hours</li>
+          <li>You approve anything that is not a simple question</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Website helper</h3>
+        <div class="from">From $150 one-off setup</div>
+        <ul>
+          <li>A chat helper on your site or a link you can send</li>
+          <li>Takes name, suburb and phone number for leads</li>
+          <li>Runs on free hosting, no monthly cost to me</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Review + weekly posts</h3>
+        <div class="from">From $80 one-off</div>
+        <ul>
+          <li>One polite review request text per finished job</li>
+          <li>5 short post captions from 3 lines you send me</li>
+          <li>No fake reviews, no spam</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">I'm local to Perth, so it's easy to meet or call. I'll make a free sample for your business first so you can see it before you decide.</p>
+  </section>
+
+  <section id="resume">
+    <div class="kicker">For students and job seekers</div>
+    <h2>Resume + cover letter refresh</h2>
+    <p class="sub">For casual and first jobs (retail, cafes, trades assistant, junior roles). One clean page that people and job application systems can read. Real tasks and numbers, no empty words. I can show a before/after sample on request.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Resume refresh</h3>
+        <div class="from">From $25</div>
+        <ul><li>One page, PDF ready to send</li><li>One change round</li><li>Back within a day</li></ul>
+      </div>
+      <div class="card">
+        <h3>Resume + cover letter</h3>
+        <div class="from">From $40</div>
+        <ul><li>Written for the job you're applying for</li><li>One change round on each</li><li>Back within a day</li></ul>
+      </div>
+      <div class="card">
+        <h3>Review only</h3>
+        <div class="from">Free first tip</div>
+        <ul><li>Send your draft and the job ad</li><li>Get 3 honest fixes</li><li>Pay only if you want the rewrite</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">How it works</div>
+    <h2>Simple, three steps</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Tell me what you need</h3><p>One short message with your channel, business or the job you're applying for.</p></div>
+      <div class="step"><b>2</b><h3>See a sample first</h3><p>I send a free sample or a quick plan. No price talk until you like it.</p></div>
+      <div class="step"><b>3</b><h3>Approve, then pay</h3><p>You check the work. When you're happy, pay by PayID or bank transfer.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div>
+        <h2>Get a free sample</h2>
+        <p class="sub" style="margin-bottom:14px">Email me one line about your channel, business or the job you want. I reply the same day.</p>
+        <a class="btn primary" href="mailto:ithig124@gmail.com?subject=Free%20sample%20request">Email Ithiel</a>
+      </div>
+      <div>
+        <p class="kv"><strong>Email</strong><a href="mailto:ithig124@gmail.com">ithig124@gmail.com</a></p>
+        <p class="kv"><strong>PayID (after work is approved)</strong>strawhatithi@revolut.me</p>
+        <p class="kv"><strong>Based in</strong>Perth, Western Australia</p>
+        <p class="kv"><strong>Hours</strong>After school and weekends, reply same day</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Ithiel · Perth, WA · <a href="mailto:ithig124@gmail.com">ithig124@gmail.com</a> · <a href="bot-demo.html">AI helper demo</a>
+  </footer>
+</div>
+</body>
+</html>
